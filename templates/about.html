@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set active = "about" %}
+{% block title %}About — TabCensus{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="eyebrow">About this poll</div>
+  <h1 style="font-size: clamp(2rem, 5vw, 3rem);">What is TabCensus?</h1>
+</div>
+
+<div class="about-card">
+  <h2>The poll</h2>
+  <p>An anonymous public poll about browser tab habits. Results are shared in real time
+     across all visitors and survive server restarts.</p>
+
+  <h2>How it works</h2>
+  <p>Votes are stored in a local <code>votes.json</code> file on the server.
+     Built with Python + Flask. No database, no tracking, no JavaScript frameworks.</p>
+
+  <h2>Report bugs</h2>
+  <ul>
+    <li><strong>GitHub:</strong>
+      <a href="https://github.com/your-username/tab-census/issues" target="_blank">
+        github.com/your-username/tab-census/issues
+      </a>
+    </li>
+    <li><strong>Email:</strong>
+      <a href="mailto:bugs@example.com">bugs@example.com</a>
+    </li>
+  </ul>
+
+  <h2>Tech stack</h2>
+  <p>Python 3 &middot; Flask &middot; Vanilla HTML &amp; CSS &middot; No JS frameworks</p>
+</div>
+{% endblock %}

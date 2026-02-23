@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set active = "results" %}
+{% block title %}Results — TabCensus{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="eyebrow">Live Results</div>
+  <h1>{{ question }}</h1>
+  <p class="sub">{{ total }} vote{% if total != 1 %}s{% endif %} cast so far</p>
+</div>
+
+<div class="results">
+  {% for row in rows %}
+  <div class="result-row {% if previous == row.key %}my-vote{% endif %}">
+    <div class="result-meta">
+      <span class="rkey">{{ row.key }}</span>
+      <span class="rlabel">
+        {{ row.label }}
+        {% if previous == row.key %}
+          <span class="your-vote-badge">your vote</span>
+        {% endif %}
+      </span>
+      <span class="rstats">
+        <span class="rcount">{{ row.count }}</span>
+        <span class="rpct">{{ row.pct }}%</span>
+      </span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill {% if previous == row.key %}bar-mine{% endif %}"
+           style="width: {{ row.pct }}%"></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="actions">
+  {% if previous %}
+    <span class="voted-note">&#10003; You voted · come back tomorrow to vote again</span>
+  {% else %}
+    <a href="/" class="btn primary">&larr; Vote Now</a>
+  {% endif %}
+</div>
+
+<div class="reset-section">
+  <details>
+    <summary>Reset votes (admin only)</summary>
+    <form method="POST" action="/reset" class="reset-form">
+      <label class="reset-label" for="token">Secret token</label>
+      <div class="reset-row">
+        <input type="password" name="token" id="token"
+               class="reset-input" placeholder="Enter token…" required>
+        <button type="submit" class="btn danger">Reset all votes</button>
+      </div>
+    </form>
+  </details>
+</div>
+{% endblock %}

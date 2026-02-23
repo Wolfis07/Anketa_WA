@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set active = "poll" %}
+{% block title %}Vote — TabCensus{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="eyebrow">The Great Internet Survey</div>
+  <h1>{{ question }}</h1>
+</div>
+
+{% if previous %}
+  {# User already voted — show locked state #}
+  <div class="already-voted">
+    <div class="already-voted-icon">&#10003;</div>
+    <div>
+      <strong>You already voted!</strong><br>
+      Your answer: <span class="voted-answer">{{ options[previous] }}</span><br>
+      <small>You can vote again after 24 hours.</small>
+    </div>
+  </div>
+  <div class="actions">
+    <a href="/results" class="btn primary">See Results &rarr;</a>
+  </div>
+
+{% else %}
+  {# Normal voting form #}
+  <form method="POST" action="/vote">
+    <fieldset>
+      {% for key, label in options.items() %}
+      <label class="option">
+        <input type="radio" name="choice" value="{{ key }}" required>
+        <span class="okey">{{ key }}</span>
+        <span class="otext">{{ label }}</span>
+        <span class="ocheck">&#10003;</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <div class="actions">
+      <button type="submit" class="btn primary">Cast My Vote &rarr;</button>
+      <a href="/results" class="btn ghost">Just show results</a>
+    </div>
+  </form>
+{% endif %}
+{% endblock %}
